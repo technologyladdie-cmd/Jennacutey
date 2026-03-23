@@ -3,25 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Para Kay Princess Mae</title>
+    <title>Para Kay Jennamil</title>
     <style>
         :root {
-            --v-light: #cf9fff; 
-            --v-main: #9d4edd;  
-            --v-glow: #7b2cbf;  
+            /* Bagong Pink Theme Colors */
+            --p-light: #ffb6c1; /* Light Pink */
+            --p-main: #ff69b4;  /* Hot Pink */
+            --p-glow: #ff1493;  /* Deep Pink Glow */
+            --bg-dark: #1a000a; /* Super dark pink background */
         }
 
         body, html {
             margin: 0; padding: 0;
             width: 100%; height: 100%;
-            background-color: #0a0014; 
+            background-color: var(--bg-dark);
             overflow: hidden;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
         }
 
         #bg-glow {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: radial-gradient(circle at center, #1e0035 0%, #0a0014 100%);
+            background: radial-gradient(circle at center, #3a0018 0%, var(--bg-dark) 100%);
             z-index: -1;
         }
 
@@ -29,25 +32,47 @@
             width: 100%; height: 100%;
             display: flex; justify-content: center; align-items: center;
             position: relative;
+            flex-direction: column;
         }
 
-        /* START BUTTON */
+        /* SPLASH SCREEN PANGALAN */
+        #name-heading {
+            font-size: 40px;
+            color: var(--p-light);
+            text-shadow: 0 0 15px var(--p-main);
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            animation: glowText 2s infinite alternate;
+        }
+
+        @keyframes glowText {
+            from { text-shadow: 0 0 10px var(--p-main); }
+            to { text-shadow: 0 0 20px var(--p-glow), 0 0 30px var(--p-main); }
+        }
+
+        /* START BUTTON (Pink) */
         #start-btn {
             padding: 15px 45px;
-            font-size: 22px;
-            background: rgba(157, 78, 221, 0.1);
-            color: var(--v-light);
-            border: 2px solid var(--v-main);
+            font-size: 20px;
+            background: rgba(255, 105, 180, 0.1);
+            color: var(--p-light);
+            border: 2px solid var(--p-main);
             border-radius: 50px;
             cursor: pointer;
-            box-shadow: 0 0 20px var(--v-glow);
-            letter-spacing: 5px;
+            box-shadow: 0 0 20px var(--p-glow);
+            letter-spacing: 3px;
             z-index: 100;
             backdrop-filter: blur(5px);
             transition: 0.3s;
         }
 
-        /* ENVELOPE BUTTON */
+        #start-btn:hover {
+            background: var(--p-main);
+            box-shadow: 0 0 30px var(--p-glow);
+            color: white;
+        }
+
+        /* ENVELOPE BUTTON (Pink Glow) */
         #msg-icon {
             position: absolute;
             bottom: 60px;
@@ -56,7 +81,7 @@
             display: none; 
             z-index: 100;
             animation: bounce 2s infinite;
-            filter: drop-shadow(0 0 10px var(--v-light));
+            filter: drop-shadow(0 0 10px var(--p-light));
         }
 
         @keyframes bounce {
@@ -65,11 +90,11 @@
             60% {transform: translateY(-10px) scale(1.05);}
         }
 
-        /* LETTER MODAL */
+        /* LETTER MODAL (Pink Theme) */
         #letter-overlay {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(10, 0, 20, 0.85);
+            background: rgba(26, 0, 10, 0.9);
             display: none;
             justify-content: center; align-items: center;
             z-index: 200;
@@ -77,15 +102,14 @@
         }
 
         #letter-box {
-            background: rgba(30, 0, 53, 0.8);
+            background: rgba(58, 0, 24, 0.8);
             padding: 35px 25px;
             width: 85%;
             max-width: 350px;
-            border: 1px solid var(--v-main);
+            border: 1px solid var(--p-main);
             border-radius: 25px;
-            color: white;
             text-align: center;
-            box-shadow: 0 0 50px rgba(157, 78, 221, 0.3);
+            box-shadow: 0 0 50px rgba(255, 105, 180, 0.3);
             position: relative;
             animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
@@ -96,49 +120,56 @@
         }
 
         #letter-box h3 {
-            color: var(--v-light);
+            color: var(--p-light);
             margin-bottom: 15px;
             font-size: 24px;
-            text-shadow: 0 0 10px var(--v-main);
+            text-shadow: 0 0 10px var(--p-main);
         }
 
         #letter-box p {
             line-height: 1.6;
             font-size: 16px;
             font-weight: 300;
+            color: #ffe0ed;
         }
 
         .close-btn {
             margin-top: 25px;
             padding: 12px 30px;
-            background: linear-gradient(45deg, var(--v-glow), var(--v-main));
+            background: linear-gradient(45deg, var(--p-glow), var(--p-main));
             border: none;
             color: white;
             border-radius: 50px;
             cursor: pointer;
             font-weight: bold;
             box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: 0.3s;
         }
 
-        /* DECORATIONS */
+        .close-btn:hover {
+            box-shadow: 0 0 15px var(--p-light);
+        }
+
+        /* DECORATIONS (Pink Hearts) */
         .heart-particle {
             position: absolute;
-            color: var(--v-main);
+            color: var(--p-main);
             font-size: 10px;
-            text-shadow: 0 0 8px var(--v-light);
+            text-shadow: 0 0 8px var(--p-light);
             pointer-events: none;
             transition: all 2.8s cubic-bezier(0.19, 1, 0.22, 1);
             z-index: 5;
         }
 
+        /* FLOATING PHOTOS (Pink Border) */
         .photo {
             position: absolute;
             width: 85px; height: 85px;
-            border: 2px solid var(--v-main);
+            border: 2px solid var(--p-main);
             border-radius: 12px;
             object-fit: cover;
             bottom: -120px;
-            box-shadow: 0 0 15px var(--v-glow);
+            box-shadow: 0 0 15px var(--p-glow);
             animation: flyUp 6s linear forwards;
             z-index: 10;
         }
@@ -156,13 +187,14 @@
     <div id="bg-glow"></div>
     
     <div id="container">
+        <h1 id="name-heading">Jennamil</h1>
         <button id="start-btn">START</button>
         <div id="msg-icon">📩</div>
     </div>
 
     <div id="letter-overlay">
         <div id="letter-box">
-            <h3>Hi Princess Mae ng buhay ko!</h3>
+            <h3>Hi Princess Jennamil!</h3>
             <p>
                 Gusto ko lang malaman mo na kahit anong mangyari, handa akong maghintay sa’yo. 
                 <br><br>
@@ -176,11 +208,13 @@
 
     <script>
         const btn = document.getElementById('start-btn');
+        const nameHeading = document.getElementById('name-heading');
         const container = document.getElementById('container');
         const msgIcon = document.getElementById('msg-icon');
         const letterOverlay = document.getElementById('letter-overlay');
 
-        const myPics = ["mae1.png", "mae2.png", "mae3.png", "mae4.png"];
+        // Palitan mo ito ng mga actual filenames ng pictures ni Jennamil
+        const myPics = ["jen1.jpg", "jen2.jpg", "jen3.jpg", "jen4.jpg"];
 
         function getHeartPoint(t) {
             let x = 16 * Math.pow(Math.sin(t), 3);
@@ -188,17 +222,30 @@
             return { x: x * 7.5, y: y * 7.5 - 80 }; 
         }
 
-        const maePattern = [
-            {x:-85, y:120}, {x:-85, y:135}, {x:-85, y:150}, {x:-85, y:165}, {x:-70, y:130}, {x:-55, y:145}, {x:-40, y:130}, {x:-25, y:120}, {x:-25, y:135}, {x:-25, y:150}, {x:-25, y:165},
-            {x:0, y:120}, {x:-10, y:135}, {x:-20, y:150}, {x:-30, y:165}, {x:10, y:135}, {x:20, y:150}, {x:30, y:165}, {x:-15, y:150}, {x:15, y:150},
-            {x:50, y:120}, {x:50, y:135}, {x:50, y:150}, {x:50, y:165}, {x:65, y:120}, {x:80, y:120}, {x:65, y:142}, {x:75, y:142}, {x:65, y:165}, {x:80, y:165}
+        // BAGONG PATTERN PARA SA PANGALANG "JENNA"
+        const jennaPattern = [
+            // J
+            {x:-110, y:120}, {x:-100, y:120}, {x:-90, y:120}, {x:-80, y:120}, {x:-95, y:135}, {x:-95, y:150}, {x:-95, y:165}, {x:-105, y:175}, {x:-115, y:170},
+            // E
+            {x:-60, y:120}, {x:-60, y:135}, {x:-60, y:150}, {x:-60, y:165}, {x:-60, y:180}, {x:-45, y:120}, {x:-30, y:120}, {x:-45, y:150}, {x:-35, y:150}, {x:-45, y:180}, {x:-30, y:180},
+            // N (First)
+            {x:-10, y:120}, {x:-10, y:135}, {x:-10, y:150}, {x:-10, y:165}, {x:-10, y:180}, {x:5, y:135}, {x:20, y:150}, {x:35, y:165}, {x:35, y:120}, {x:35, y:135}, {x:35, y:150}, {x:35, y:165}, {x:35, y:180},
+            // N (Second)
+            {x:55, y:120}, {x:55, y:135}, {x:55, y:150}, {x:55, y:165}, {x:55, y:180}, {x:70, y:135}, {x:85, y:150}, {x:100, y:165}, {x:100, y:120}, {x:100, y:135}, {x:100, y:150}, {x:100, y:165}, {x:100, y:180},
+            // A
+            {x:140, y:120}, {x:130, y:135}, {x:120, y:150}, {x:110, y:165}, {x:100, y:180}, {x:150, y:135}, {x:160, y:150}, {x:170, y:165}, {x:180, y:180}, {x:125, y:155}, {x:140, y:155}, {x:155, y:155}
         ];
 
         btn.addEventListener('click', () => {
-            // Tinanggal ang music play logic dito
+            // Itago ang Heading at Button
             btn.style.opacity = '0';
-            setTimeout(() => btn.style.display = 'none', 500);
+            nameHeading.style.opacity = '0';
+            setTimeout(() => {
+                btn.style.display = 'none';
+                nameHeading.style.display = 'none';
+            }, 500);
 
+            // BUMUONG MALAKING PUSO (Pink)
             for(let i=0; i<70; i++) {
                 const p = document.createElement('div');
                 p.className = 'heart-particle';
@@ -213,12 +260,13 @@
                 }, 200);
             }
 
+            // BUMUONG PANGALANG "JENNA" (Light Pink)
             setTimeout(() => {
-                maePattern.forEach((pt, index) => {
+                jennaPattern.forEach((pt, index) => {
                     const np = document.createElement('div');
                     np.className = 'heart-particle';
                     np.innerHTML = '❤';
-                    np.style.color = 'var(--v-light)';
+                    np.style.color = 'var(--p-light)';
                     np.style.left = Math.random() * 100 + 'vw';
                     np.style.top = Math.random() * 100 + 'vh';
                     container.appendChild(np);
@@ -226,15 +274,17 @@
                         np.style.left = '50%'; np.style.top = '50%';
                         np.style.transform = `translate(${pt.x}px, ${pt.y}px)`;
                         np.style.fontSize = '12px';
-                    }, 800 + (index * 25));
+                    }, 800 + (index * 20)); // Mas mabilis ng konti ang drawing
                 });
 
+                // Ipakita ang Envelope Icon
                 setTimeout(() => {
                     msgIcon.style.display = 'block';
-                }, 3000);
+                }, 3500);
 
             }, 1800);
 
+            // SIMULANG MAGPALIPAD NG LITRATO
             setTimeout(() => {
                 setInterval(spawnPhoto, 1500);
             }, 4000);
@@ -251,6 +301,7 @@
         function spawnPhoto() {
             const img = document.createElement('img');
             img.className = 'photo';
+            // Siguraduhing may pictures ka na may ganitong pangalan
             img.src = myPics[Math.floor(Math.random() * myPics.length)];
             img.style.left = Math.random() * 70 + 15 + 'vw';
             document.body.appendChild(img);
